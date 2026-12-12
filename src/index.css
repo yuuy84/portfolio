@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(100, 116, 139, 0.45) rgba(226, 232, 240, 0.35);
+  }
+
+  *::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: rgba(226, 232, 240, 0.35);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.5);
+    border-radius: 9999px;
+  }
+}
+
+.font-sao {
+  font-family: 'Barlow Condensed', 'Rajdhani', sans-serif;
+}
+
+/* Authentic SAO translucent frosted-white floating window */
+.sao-window {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(241, 245, 249, 0.9) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22), 0 2px 6px rgba(15, 23, 42, 0.14);
+  color: #1e293b;
+}
+
+.sao-window-drawer {
+  background: linear-gradient(180deg, rgba(226, 232, 240, 0.92) 0%, rgba(203, 213, 225, 0.88) 100%);
+  border-top: 1px solid rgba(148, 163, 184, 0.45);
+}
+
+/* Triangular pointer notches matching the SAO UI reference */
+.sao-notch-right::after {
+  content: '';
+  position: absolute;
+  right: -10px;
+  top: 52%;
+  transform: translateY(-50%);
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  border-left: 10px solid rgba(248, 250, 252, 0.95);
+  filter: drop-shadow(2px 1px 2px rgba(15, 23, 42, 0.15));
+}
+
+.sao-notch-left-amber::before {
+  content: '';
+  position: absolute;
+  left: -9px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-right: 9px solid #eaa424;
+}
+
+/* Authentic SAO HP bar bevel */
+.sao-hp-track {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  background: linear-gradient(180deg, rgba(148, 163, 184, 0.55), rgba(100, 116, 139, 0.55));
+  padding: 2px;
+}
+
+.sao-hp-fill {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  background: linear-gradient(180deg, #a3e635 0%, #84cc16 55%, #65a30d 100%);
+}
+
+/* Hexagonal Immortal/System Object badge */
+.sao-hex-badge {
+  clip-path: polygon(10% 0%, 90% 0%, 100% 50%, 90% 100%, 10% 100%, 0% 50%);
+  background: linear-gradient(180deg, #312e81 0%, #3730a3 50%, #1e1b4b 100%);
+  border: 1px solid rgba(129, 140, 248, 0.45);
+}
+
+/* Dark glass utility retained for the 3D Projects Hall HUD */
+.sao-glass {
+  background: linear-gradient(135deg, rgba(14, 23, 42, 0.84), rgba(8, 13, 27, 0.76));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  box-shadow: 0 8px 28px rgba(2, 6, 23, 0.42);
+}
